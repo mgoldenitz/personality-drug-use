@@ -1,4 +1,33 @@
+# Python and test caches
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# R
 .Rhistory
+.Rproj.user/
+
+# Editors and OS files
+.vscode/
+.codex/
+.DS_Store
+Thumbs.db
+
+# Tool output
+graphify-out/
+
+# Raw downloads: keep only the UCI file, which is tracked on purpose
+data/raw/*
+!data/raw/drug_consumption.data
+
+# Databases and generated video
+*.db
+*.sqlite
+*.mp4
+*.webm
+
+# Local notes kept out of the repo on purpose
 style-samples.md
 writing-style.md
