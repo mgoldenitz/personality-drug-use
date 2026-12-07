@@ -34,7 +34,7 @@ ax.tick_params(length=0)
 for s in ax.spines.values():
     s.set_visible(False)
 fig.tight_layout()
-fig.savefig(ROOT / "images/odds_ratio_heatmap.png", dpi=200)
+fig.savefig(ROOT / "docs/images/odds_ratio_heatmap.png", dpi=200)
 
 # Tableau exports
 r.assign(Substance_label=r["Substance"].map(lambda s: LABEL.get(s, s)),

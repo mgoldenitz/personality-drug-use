@@ -4,9 +4,9 @@ This project examines whether Big Five personality traits, impulsivity and sensa
 
 Interactive dashboard: [Personality and Drug Use on Tableau Public](https://public.tableau.com/app/profile/michael.goldenitz/viz/PersonalityandDrugUse/Dashboard)
 
-![Tableau dashboard](images/Dashboard.png)
+![Tableau dashboard](docs/images/Dashboard.png)
 
-![Odds ratio heatmap](images/odds_ratio_heatmap.png)
+![Odds ratio heatmap](docs/images/odds_ratio_heatmap.png)
 
 ## Key findings
 
@@ -42,7 +42,7 @@ The survey includes Semeron, a drug that does not exist, to catch over-claiming.
 
 ## Diagrams
 
-![Data flow](images/diagram-dataflow.svg)
+![Data flow](docs/images/diagram-dataflow.svg)
 
 UCI Drug Consumption file to decoded tables, logistic models and Tableau.
 
@@ -55,6 +55,8 @@ UCI Drug Consumption file to decoded tables, logistic models and Tableau.
 - `scripts/04_charts.py`: the heatmap and the Tableau exports
 - `results/`: `prevalence.csv`, `trait_profiles.csv`, `vif.csv`, `logit_odds_ratios.csv`, `r_logit_odds_ratios.csv`
 - `tableau/`: `respondents.csv`, `use_long.csv` and `odds_ratios.csv` for the Tableau dashboard
+- `dashboard/personality-drug-use.twbx`: the Tableau workbook (embeds its own data extracts)
+- `docs/images/`: the figures used in this README
 
 ## How to run
 
