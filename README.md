@@ -70,6 +70,10 @@ python scripts/04_charts.py
 
 Python (pandas, statsmodels, matplotlib), R (base `glm`), Tableau.
 
+## License
+
+The code is MIT, see [LICENSE](LICENSE). Each data source keeps its own licence and terms. The UCI Drug Consumption (Quantified) file is licensed CC BY 4.0.
+
 ## Author
 
 Michael Goldenitz. [LinkedIn](https://www.linkedin.com/in/michael-goldenitz/) · [GitHub](https://github.com/mgoldenitz)
