@@ -23,18 +23,31 @@ GROUP = {"Alcohol": "Legal", "Nicotine": "Legal", "Cannabis": "Cannabis",
          "Ecstasy": "Stimulant", "Mushrooms": "Hallucinogen", "LSD": "Hallucinogen"}
 
 
+AGE_ORDER = ["18-24", "25-34", "35-44", "45+"]
+
+
 def safe(name):
     return name.replace(" ", "_")
+
+
+def collapse_age(ages):
+    # 45+ is one band: the 55-64 and 65+ groups (111 people) have almost no
+    # last-year users of some substances, which stops the models converging.
+    return pd.Categorical(ages.replace({"45-54": "45+", "55-64": "45+", "65+": "45+"}),
+                          AGE_ORDER)
+
+
+def cohens_d(a, b):
+    # Difference in means divided by the pooled standard deviation.
+    sp = np.sqrt(((len(a) - 1) * a.var() + (len(b) - 1) * b.var()) / (len(a) + len(b) - 2))
+    return (a.mean() - b.mean()) / sp
 
 
 def main():
     d = pd.read_csv(ROOT / "data/processed/respondents.csv")
     d = d[~d["Overclaimer"]].copy()
     d = d.rename(columns={t: safe(t) for t in TRAITS})
-    # 45+ is one band: the 55-64 and 65+ groups (111 people) have almost no
-    # last-year users of some substances, which stops the models converging.
-    d["Age"] = pd.Categorical(d["Age"].replace({"45-54": "45+", "55-64": "45+", "65+": "45+"}),
-                              ["18-24", "25-34", "35-44", "45+"])
+    d["Age"] = collapse_age(d["Age"])
     print(f"Analysis set: {len(d)} respondents")
 
     # Prevalence of last-year use
@@ -53,10 +66,9 @@ def main():
         never = d[d[s + "_level"] == 0]
         for t in TRAITS:
             a, b = users[safe(t)], never[safe(t)]
-            sp = np.sqrt(((len(a) - 1) * a.var() + (len(b) - 1) * b.var()) / (len(a) + len(b) - 2))
             rows.append({"Substance": s, "Trait": t, "Users_mean": a.mean(),
                          "Never_mean": b.mean(), "Users_n": len(a), "Never_n": len(b),
-                         "Cohens_d": (a.mean() - b.mean()) / sp})
+                         "Cohens_d": cohens_d(a, b)})
     prof = pd.DataFrame(rows).round(3)
     prof.to_csv(RES / "trait_profiles.csv", index=False)
 

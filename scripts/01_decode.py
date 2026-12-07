@@ -34,24 +34,39 @@ TRAITS = {"Nscore": "Neuroticism", "Escore": "Extraversion", "Oscore": "Openness
           "Impulsive": "Impulsivity", "SS": "Sensation seeking"}
 
 
+def decode_column(values, codes):
+    # The UCI file stores these codes with 5 decimals, so round before matching.
+    decoded = values.round(5).map(codes)
+    assert decoded.notna().all(), values.name
+    return decoded
+
+
+def holds_degree(education):
+    return education.isin(["University degree", "Master's degree", "Doctorate"])
+
+
+def use_level(code):
+    # "CL3" is level 3 on the 0 (never) to 6 (last day) scale.
+    return code.str[2].astype(int)
+
+
 def main():
     d = pd.read_csv(ROOT / "data/raw/drug_consumption.data", header=None, names=COLS)
     assert len(d) == 1885 and d["ID"].is_unique
     for col, codes in [("Age", AGE), ("Gender", GENDER), ("Education", EDUCATION),
                        ("Country", COUNTRY), ("Ethnicity", ETHNICITY)]:
-        d[col] = d[col].round(5).map(codes)
-        assert d[col].notna().all(), col
-    d["Degree"] = d["Education"].isin(["University degree", "Master's degree", "Doctorate"])
+        d[col] = decode_column(d[col], codes)
+    d["Degree"] = holds_degree(d["Education"])
     d = d.rename(columns=TRAITS)
     # Semeron is a fictitious drug included to detect over-claiming.
     d["Overclaimer"] = d["Semer"] != "CL0"
     for s in SUBSTANCES:
-        d[s + "_level"] = d[s].str[2].astype(int)
+        d[s + "_level"] = use_level(d[s])
     d.to_csv(ROOT / "data/processed/respondents.csv", index=False)
 
     long = d.melt(id_vars=["ID", "Overclaimer"], value_vars=SUBSTANCES,
                   var_name="Substance", value_name="Code")
-    long["Level"] = long["Code"].str[2].astype(int)
+    long["Level"] = use_level(long["Code"])
     long["Use"] = long["Code"].map(USE)
     long["Last_year"] = long["Level"] >= 3
     long["Ever"] = long["Level"] >= 1
