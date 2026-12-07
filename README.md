@@ -1,6 +1,6 @@
 # Personality and Drug Use
 
-This project examines whether Big Five personality traits, impulsivity and sensation seeking predict use of hallucinogens (LSD, mushrooms) differently from use of alcohol, nicotine, stimulants or benzodiazepines.
+This project examines whether Big Five personality traits, impulsivity and sensation seeking predict use of hallucinogens (LSD, mushrooms) differently from use of alcohol, nicotine, stimulants or benzodiazepines. The method is in [docs/methodology.md](docs/methodology.md).
 
 Interactive dashboard: [Personality and Drug Use on Tableau Public](https://public.tableau.com/app/profile/michael.goldenitz/viz/PersonalityandDrugUse/Dashboard)
 
@@ -10,41 +10,54 @@ Interactive dashboard: [Personality and Drug Use on Tableau Public](https://publ
 
 ## Key findings
 
-- Sensation seeking is linked with last-year use of every substance studied. A person one standard deviation higher on sensation seeking than another has 1.39 to 2.00 times the odds of having used the substance in the last year, after adjusting for the other traits, age, gender and education. The alcohol result (1.46) does not stay significant after the Holm correction.
-- Openness to experience separates hallucinogens and cannabis from the rest. The odds ratio is 1.97 for LSD, 1.85 for mushrooms and 2.27 for cannabis, against 1.05 for cocaine and 0.86 for alcohol.
-- Neuroticism is linked with one substance: benzodiazepines (odds ratio 1.57), which are prescription sedatives used for anxiety.
-- Impulsivity adds little once sensation seeking is in the model. The two scores correlate at r = 0.62, and amphetamines are the only substance where impulsivity's odds ratio is above 1.1 (1.28, not significant after correction). In other words, most of what impulsivity predicts is already carried by sensation seeking.
-- 20 of the 63 trait effects (7 traits x 9 substances) stay significant after a Holm correction, which adjusts the p-values for the number of tests run.
+Sensation seeking is linked with last-year use of every substance studied. A person one standard deviation higher on sensation seeking than another has 1.39 to 2.00 times the odds of having used the substance in the last year, after adjusting for the other traits, age, gender and education. The alcohol result (1.46) does not stay significant after the Holm correction.
+
+Openness to experience separates hallucinogens and cannabis from the rest. The odds ratio is 1.97 for LSD, 1.85 for mushrooms and 2.27 for cannabis, against 1.05 for cocaine and 0.86 for alcohol.
+
+Neuroticism is linked with one substance: benzodiazepines (odds ratio 1.57), which are prescription sedatives used for anxiety.
+
+Impulsivity adds little once sensation seeking is in the model. The two scores correlate at r = 0.62, and amphetamines are the only substance where impulsivity's odds ratio is above 1.1 (1.28, not significant after correction). In other words, most of what impulsivity predicts is already carried by sensation seeking.
+
+20 of the 63 trait effects (7 traits x 9 substances) stay significant after a Holm correction, which adjusts the p-values for the number of tests run.
 
 ## Data
 
-The data is the [Drug Consumption (Quantified)](https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified) file from the UCI Machine Learning Repository, DOI 10.24432/C5TC7S, licensed CC BY 4.0. Elaine Fehrman, Vincent Egan and Evgeny Mirkes collected it through an anonymous online survey. The file has 1,885 adult respondents (1,044 UK, 551 USA) with:
-
-- Personality scores from the NEO-FFI-R (NEO Five-Factor Inventory, revised), which measures neuroticism, extraversion, openness, agreeableness and conscientiousness; the BIS-11 (Barratt Impulsiveness Scale), which measures impulsivity; and the ImpSS (Impulsive Sensation Seeking scale), which measures sensation seeking. The scores come already standardized, so odds ratios are per 1 SD.
-- Age group, gender, education, country and ethnicity, stored as numeric codes that `scripts/01_decode.py` converts back to labels.
-- Use of 18 substances on a 7-level scale, from never used to used in the last day.
+The data is the [Drug Consumption (Quantified)](https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified) file from the UCI Machine Learning Repository, DOI 10.24432/C5TC7S, licensed CC BY 4.0. Elaine Fehrman, Vincent Egan and Evgeny Mirkes collected it through an anonymous online survey. The file has 1,885 adult respondents (1,044 UK, 551 USA). It holds personality scores, demographic codes and use of 18 substances on a 7-level scale. The scripts decode these codes and write them to `data/processed/`.
 
 The survey includes Semeron, a drug that does not exist, to catch over-claiming. 8 respondents said they had used it. They are excluded, which leaves 1,877.
 
 ## Method
 
-- Outcome: used in the last year or more recently (CL3 to CL6) against not used, for nine substances: alcohol, nicotine, cannabis, benzodiazepines, amphetamines, cocaine, ecstasy, mushrooms and LSD.
-- Model: one logistic regression per substance with all seven traits together, plus age group (18-24, 25-34, 35-44, 45+), gender and holding a university degree. The 45+ band combines three groups because the 55-64 and 65+ groups (111 people) had insufficient data on some drugs for the models to converge.
-- Checks: variance inflation factors, which measure how much the traits overlap with each other, are all under 2 (largest 1.91, sensation seeking). The R script refits every model with `glm()` and matches all 63 Python odds ratios to three decimals.
-- Descriptives: last-year prevalence per substance and, for each trait, the standardized difference (Cohen's d) between people who used the substance last-year and people who never used the substance.
+Each substance has one logistic regression. The outcome is use in the last year. The predictors are the seven trait scores, age group, gender and holding a university degree. Each model uses 1,877 respondents. The odds ratios are per 1 SD because the trait scores are standardized in the source file. The details, including the age bands, the variance inflation checks and the R replication, are in [docs/methodology.md](docs/methodology.md).
 
 ## Limitations
 
-- The sample is a convenience sample recruited online, mostly in the UK and USA. Its rates of drug use are far higher than in national surveys (20% used LSD in the last year). As such, the results do not generalize to any population.
-- The data is cross-sectional. A trait being linked with use does not show that the trait causes use.
-- Use is self-reported. The Semeron check catches only the most obvious over-claiming, so some reported use may be inflated.
-- "Used in the last year" mixes one-time use with heavy use. The models cannot separate traits linked with trying a drug from traits linked with using it often.
+The sample is a convenience sample recruited online, mostly in the UK and USA. Use is high in it: 376 of 1,877 respondents (20.0%) used LSD in the last year. [NEED SPECIFIC: national survey rates for comparison, with source.] The results describe this sample. They do not estimate use in any wider population.
 
-## Diagrams
+The data is cross-sectional. A trait linked with use does not show that the trait causes use.
+
+Use is self-reported. The Semeron check catches only the most obvious over-claiming, so some reported use may be inflated.
+
+"Used in the last year" mixes one-time use with heavy use. The models cannot separate traits linked with trying a drug from traits linked with using it often.
+
+The demographic fields have no missing values, as `scripts/01_decode.py` checks. The "Other" country and "Other" ethnicity codes each group several answers into one category, so those groups cannot be broken down further.
+
+## Dashboard and data flow
 
 ![Data flow](docs/images/diagram-dataflow.svg)
 
-UCI Drug Consumption file to decoded tables, logistic models and Tableau.
+The flow runs from `data/raw/` to `data/processed/`, then to `results/` and `tableau/`, then to the dashboard in `dashboard/`.
+
+## How to reproduce
+
+1. Install Python 3.12 and R. The R script was run with R 4.3.3.
+2. In the repo root, create a virtual environment and activate it. In Git Bash, run `python -m venv .venv` and then `source .venv/Scripts/activate`. In PowerShell, activate it with `.venv\Scripts\Activate.ps1`.
+3. Install the pinned packages with `pip install -r requirements.txt`.
+4. Run the analysis with `bash run_all.sh`. It runs the four scripts in order and rewrites the files in `data/processed/`, `results/`, `tableau/` and `docs/images/`.
+5. Check the code with `ruff check .` and `pytest`.
+6. Open `dashboard/personality-drug-use.twbx` in Tableau Desktop, or use the Tableau Public link above.
+
+The raw file is already in `data/raw/drug_consumption.data`, so no download is needed. The analysis uses no random numbers, so it has no seed to set.
 
 ## Files
 
@@ -55,22 +68,14 @@ UCI Drug Consumption file to decoded tables, logistic models and Tableau.
 - `scripts/04_charts.py`: the heatmap and the Tableau exports
 - `results/`: `prevalence.csv`, `trait_profiles.csv`, `vif.csv`, `logit_odds_ratios.csv`, `r_logit_odds_ratios.csv`
 - `tableau/`: `respondents.csv`, `use_long.csv` and `odds_ratios.csv` for the Tableau dashboard
-- `dashboard/personality-drug-use.twbx`: the Tableau workbook (embeds its own data extracts)
+- `dashboard/personality-drug-use.twbx`: the Tableau workbook, which embeds its own data extracts
 - `docs/images/`: the figures used in this README
-
-## How to run
-
-```
-pip install pandas numpy statsmodels matplotlib
-python scripts/01_decode.py
-python scripts/02_analysis.py
-Rscript scripts/03_models.R
-python scripts/04_charts.py
-```
+- `tests/`: pytest unit tests for the decoding and analysis rules
+- `run_all.sh`: runs the four scripts in order
 
 ## Tools
 
-Python (pandas, statsmodels, matplotlib), R (base `glm`), Tableau.
+Python 3.12 (pandas, numpy, statsmodels, matplotlib), R 4.3.3 with base packages only (`glm`, `confint.default`, `p.adjust`), Tableau, and pytest and ruff for checks.
 
 ## License
 
