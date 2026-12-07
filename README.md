@@ -32,7 +32,7 @@ Each substance has one logistic regression. The outcome is use in the last year.
 
 ## Limitations
 
-The sample is a convenience sample recruited online, mostly in the UK and USA. Use is high in it: 376 of 1,877 respondents (20.0%) used LSD in the last year. [NEED SPECIFIC: national survey rates for comparison, with source.] The results describe this sample. They do not estimate use in any wider population.
+The sample is a convenience sample recruited online, mostly in the UK and USA. In it, 376 of 1,877 respondents (20.0%) used LSD in the last year. The results describe this sample. They do not estimate use in any wider population.
 
 The data is cross-sectional. A trait linked with use does not show that the trait causes use.
 
