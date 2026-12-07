@@ -1,0 +1,9 @@
+# Analysis scripts. Versions checked with Python 3.12.3.
+pandas==3.0.6
+numpy==2.5.3
+statsmodels==0.15.0
+matplotlib==3.11.2
+
+# Tests and lint (run in CI)
+pytest==9.2.0
+ruff==0.17.6
