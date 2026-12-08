@@ -10,9 +10,9 @@ Interactive dashboard: [Personality and Drug Use on Tableau Public](https://publ
 
 ## Key findings
 
-Sensation seeking is linked with last-year use of every substance studied. A person one standard deviation higher on sensation seeking than another has 1.39 to 2.00 times the odds of having used the substance in the last year, after adjusting for the other traits, age, gender and education. The alcohol result (1.46) does not stay significant after the Holm correction.
+Sensation seeking is linked with last-year use of eight of the nine substances studied. Alcohol is the exception. A person one standard deviation higher on sensation seeking than another has 1.39 to 2.00 times the odds of having used the substance in the last year, after adjusting for the other traits, age, gender and a university degree flag. The alcohol result (1.46) does not stay significant after the Holm correction.
 
-Openness to experience separates hallucinogens and cannabis from the rest. The odds ratio is 1.97 for LSD, 1.85 for mushrooms and 2.27 for cannabis, against 1.05 for cocaine and 0.86 for alcohol.
+Openness to experience is strongest for hallucinogens and cannabis. The odds ratio is 1.97 for LSD, 1.85 for mushrooms and 2.27 for cannabis, against 1.05 for cocaine and 0.86 for alcohol. Openness also stays significant after the Holm correction for nicotine (1.30), benzodiazepines (1.35), amphetamines (1.31) and ecstasy (1.27), with smaller odds ratios.
 
 Neuroticism is linked with one substance: benzodiazepines (odds ratio 1.57), which are prescription sedatives used for anxiety.
 
@@ -22,13 +22,13 @@ Impulsivity adds little once sensation seeking is in the model. The two scores c
 
 ## Data
 
-The data is the [Drug Consumption (Quantified)](https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified) file from the UCI Machine Learning Repository, DOI 10.24432/C5TC7S, licensed CC BY 4.0. Elaine Fehrman, Vincent Egan and Evgeny Mirkes collected it through an anonymous online survey. The file has 1,885 adult respondents (1,044 UK, 551 USA). It holds personality scores, demographic codes and use of 18 substances on a 7-level scale. The scripts decode these codes and write them to `data/processed/`.
+The data is the [Drug Consumption (Quantified)](https://archive.ics.uci.edu/dataset/373/drug+consumption+quantified) file from the UCI Machine Learning Repository, DOI 10.24432/C5TC7S, licensed CC BY 4.0. Elaine Fehrman, Vincent Egan and Evgeny Mirkes collected it through an anonymous online survey. The file has 1,885 adult respondents (1,044 UK, 557 USA). It holds personality scores, demographic codes and use of 18 substances on a 7-level scale. The scripts decode these codes and write them to `data/processed/`.
 
 The survey includes Semeron, a drug that does not exist, to catch over-claiming. 8 respondents said they had used it. They are excluded, which leaves 1,877.
 
 ## Method
 
-Each substance has one logistic regression. The outcome is use in the last year. The predictors are the seven trait scores, age group, gender and holding a university degree. Each model uses 1,877 respondents. The odds ratios are per 1 SD because the trait scores are standardized in the source file. The details, including the age bands, the variance inflation checks and the R replication, are in [docs/methodology.md](docs/methodology.md).
+Each substance has one logistic regression. The outcome is use in the last year. The predictors are the seven trait scores, age group, gender and a university degree flag (a university, master's or doctorate answer). Each model uses 1,877 respondents. The odds ratios are per 1 SD because the trait scores are standardized in the source file. The details, including the age bands, the variance inflation checks and the R replication, are in [docs/methodology.md](docs/methodology.md).
 
 ## Limitations
 
@@ -69,7 +69,7 @@ The raw file is already in `data/raw/drug_consumption.data`, so no download is n
 - `results/`: `prevalence.csv`, `trait_profiles.csv`, `vif.csv`, `logit_odds_ratios.csv`, `r_logit_odds_ratios.csv`
 - `tableau/`: `respondents.csv`, `use_long.csv` and `odds_ratios.csv` for the Tableau dashboard
 - `dashboard/personality-drug-use.twbx`: the Tableau workbook, which embeds its own data extracts
-- `docs/images/`: the figures used in this README
+- `docs/images/`: the figures used in this README, plus `github_card.png`, the GitHub social preview image
 - `tests/`: pytest unit tests for the decoding and analysis rules
 - `run_all.sh`: runs the four scripts in order
 
